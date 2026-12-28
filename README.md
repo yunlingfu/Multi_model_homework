@@ -2,6 +2,7 @@
 
 - [作业一：多模态噪声标签检测](Experiment1/) · [50 条修正结果](Experiment1/noisy_labels.json)
 - [作业二：本地 AI 文献与图像管理助手](#作业二)
+- [两份作业的运行结果（文字版）](demo/results.md)
 
 ## 作业二
 
