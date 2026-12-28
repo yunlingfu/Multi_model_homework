@@ -1,8 +1,13 @@
-# 本地 AI 文献与图像管理助手
+# 多模态课程作业
+
+- [作业一：多模态噪声标签检测](Experiment1/) · [50 条修正结果](Experiment1/noisy_labels.json)
+- [作业二：本地 AI 文献与图像管理助手](#作业二)
+
+## 作业二
 
 这个 Python 项目把本地论文和图片变成可按内容检索的资料库。文献检索返回文件、最佳匹配页和原文片段，也能只列出文件路径。整理命令按指定主题将单篇或批量 PDF 移入主题目录，并同步更新索引。图片库支持中英文描述检索。
 
-## 安装与运行环境
+### 安装与运行环境
 
 建议 Python 3.10–3.12、8 GB 内存，CPU 即可运行。首次使用需要获取模型。权重就绪后，PDF 解析、推理、索引和搜索均可离线完成。以下命令从本仓库根目录运行。
 
@@ -23,7 +28,7 @@ export HF_HUB_OFFLINE=1
 
 `MM_DATA_DIR` 会查找该目录的 `models/e5`、`models/clip-vit-base-patch32` 和 `models/clip-multilingual`。首次通过 Hugging Face 下载模型时可省略 `HF_HUB_OFFLINE`。`MM_TEXT_MODEL`、`MM_CLIP_MODEL` 和 `MM_IMAGE_TEXT_MODEL` 可分别指定本地模型目录或 Hugging Face ID。替换模型需保持对应架构和处理接口，图像编码器和多语言文本编码器还需共享同一嵌入空间。`MM_DEVICE=cpu` 可指定 CPU，`MM_THREADS` 可调整 CPU 线程数。数据库默认位于当前目录的 `.multimodal/index.sqlite3`，也可用 `python main.py --db PATH <命令>` 指定。
 
-## 命令行用法
+### 命令行用法
 
 ```bash
 # 建立或增量更新论文和图片索引
@@ -51,7 +56,7 @@ python main.py organize_papers ./inbox --topics 'CV,NLP,RL,Multimodal,Generation
 - 主题参数可写成 `目录名=主题描述`，例如 `--topics '教育=机器学习教学与课程设计,材料=电池材料与电化学'`。`CV`、`NLP`、`RL`、`Multimodal`、`Generation`、`Robotics` 内置了主题描述。
 - `--files-only` 只输出每行一个文件路径。已修改的文件需重建其索引，未变动的文件会复用向量。扫描版 PDF 需先 OCR，损坏、加密或无文本的 PDF 会显示失败原因。
 
-## 技术设计
+### 技术设计
 
 | 环节 | 实现 |
 | --- | --- |
@@ -62,7 +67,7 @@ python main.py organize_papers ./inbox --topics 'CV,NLP,RL,Multimodal,Generation
 
 [多语言 E5 模型](https://huggingface.co/intfloat/multilingual-e5-small) · [OpenAI CLIP 模型](https://huggingface.co/openai/clip-vit-base-patch32) · [多语言 CLIP 模型](https://huggingface.co/sentence-transformers/clip-ViT-B-32-multilingual-v1)
 
-## 运行演示
+### 运行演示
 
 演示用本地模型在 CPU 上运行。索引覆盖题目附录中的 50 篇论文和完整的 128 张 COCO128 图片。论文归档使用原论文的副本。
 

@@ -2,3 +2,4 @@
 .multimodal/
 __pycache__/
 *.pyc
+/Experiment1/Experiment1_Image/
